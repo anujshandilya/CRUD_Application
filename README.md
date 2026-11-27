@@ -1,28 +1,39 @@
-Patient Management System – CRUD Application
+# Patient Management System API
 
-A RESTful API built using Python, FastAPI, and Pydantic to manage patient information. This application demonstrates CRUD (Create, Read, Update, Delete) operations using a JSON file as a lightweight database.
+A RESTful **Patient Management System** built using **Python, FastAPI, Pydantic, and JSON-based storage**. This project provides APIs to create, retrieve, update, partially update, and delete patient records.
 
-🚀 Features
-Create: Add new patient records with validated information.
-Read: Retrieve all patient records or details of a specific patient.
-Read Specific Fields: Fetch individual details of a patient using their ID and field name.
-Update (PUT): Replace the complete details of an existing patient.
-Partial Update (PATCH): Modify selected fields without changing the remaining information.
-Delete: Remove a patient record using their unique ID.
-Data Validation: Validate patient information using Pydantic models.
-Automatic BMI Calculation: Calculate BMI using the patient's height and weight.
-Patient Categorization: Automatically categorize patients based on their age.
-JSON Storage: Store and manage patient records in a local JSON file.
-Health Check: Check whether the API is running.
-🛠️ Technologies Used
-Python – Backend programming language.
-FastAPI – Web framework for building REST APIs.
-Pydantic – Data validation and schema management.
-Uvicorn – ASGI server.
-JSON – Lightweight data storage.
-📁 Project Structure
-text
+The application uses Pydantic models for request validation and automatically calculates patient BMI and age category.
+
+## Features
+
+- **Add Patient:** Register a new patient with personal and medical information.
+- **View All Patients:** Retrieve details of all registered patients.
+- **View Individual Patient:** Fetch patient information using a unique patient ID.
+- **View Specific Details:** Retrieve a particular field of a patient's information.
+- **Update Patient:** Replace all details of an existing patient.
+- **Partially Update Patient:** Modify selected patient details without replacing the complete record.
+- **Delete Patient:** Remove a patient record using their unique ID.
+- **Data Validation:** Validate incoming data using Pydantic.
+- **Automatic BMI Calculation:** Calculate BMI using patient height and weight.
+- **Automatic Age Classification:** Categorize patients based on their age.
+- **JSON Storage:** Store and manage patient records using a JSON file.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API development |
+| Pydantic | Data validation and modeling |
+| Uvicorn | ASGI server |
+| JSON | Data storage |
+
+## Project Structure
+
+```text
 CRUD_Application/
+│
+├── app.py
 │
 ├── data/
 │   └── jsondb.json
@@ -41,284 +52,364 @@ CRUD_Application/
 ├── utils/
 │   └── interact_with_db.py
 │
-├── app.py
 ├── requirements.txt
+│
 └── README.md
+```
 
-⚙️ Installation and Setup
-1. Clone the repository
-bash
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/anujshandilya/CRUD_Application.git
+```
 
-2. Navigate to the project directory
-bash
+### 2. Navigate to the project directory
+
+```bash
 cd CRUD_Application
+```
 
-3. Create a virtual environment
-bash
-python -m venv venv
+### 3. Create a virtual environment
 
-4. Activate the virtual environment
+```bash
+python3 -m venv venv
+```
 
-Windows:
+### 4. Activate the virtual environment
 
-bash
-venv\Scripts\activate
+**Linux / macOS:**
 
-
-Linux / macOS:
-
-bash
+```bash
 source venv/bin/activate
+```
 
-5. Install dependencies
-bash
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-6. Run the application
-bash
-python app.py
+### 6. Start the application
 
-
-Alternatively, run the application using Uvicorn:
-
-bash
+```bash
 uvicorn app:app --reload
-
+```
 
 The application will be available at:
 
-text
+```text
 http://127.0.0.1:8000
+```
 
-📖 API Documentation
+## API Documentation
 
 FastAPI automatically generates interactive API documentation.
 
-Once the application is running, visit:
+- **Swagger UI:** http://127.0.0.1:8000/docs
+- **ReDoc:** http://127.0.0.1:8000/redoc
 
-Swagger UI: http://127.0.0.1:8000/docs
-ReDoc: http://127.0.0.1:8000/redoc
+You can test all available endpoints directly through Swagger UI.
 
-You can use these interfaces to explore and test the API endpoints.
+---
 
-🔗 API Endpoints
-HTTP Method	Endpoint	Description
-GET	/	Welcome message
-GET	/health	API health check
-GET	/view_all_patients	Retrieve all patients
-GET	/view_patient/{id}	Retrieve a patient by ID
-GET	/view_patient_specific_details?id={id}&detail={detail}	Retrieve a specific patient field
-POST	/add_patient_info	Add a new patient
-PUT	/change_complete_details_of_Patient	Update complete patient details
-PUT	/change_specific_details_of_Patient/{patient_id}	Partially update patient details
-DELETE	/delete/{patient_id}	Delete a patient
-📝 Request Examples
-1. Add a New Patient (POST)
+## API Endpoints
 
-Endpoint:
+### 1. Home
 
-http
-POST /add_patient_info
+**Method:** GET
 
+```http
+GET /
+```
 
-Request Body:
+Returns a welcome message.
 
-json
+Example response:
+
+```json
 {
-    "id": "P001",
-    "name": "John Doe",
-    "age": 25,
-    "weight": 70,
-    "height": 175,
-    "issues": [
-        "Headache",
-        "Fever"
-    ],
-    "address": {
-        "city": "Hyderabad",
-        "state": "Telangana",
-        "pin": "500045",
-        "country": "India"
-    }
+  "Message": "Patient Management System!"
 }
+```
 
+### 2. Health Check
 
-Response:
+**Method:** GET
 
-json
+```http
+GET /health
+```
+
+Checks whether the API is running.
+
+Example response:
+
+```json
 {
-    "message": "Patient Added!"
+  "Status": "OK"
 }
+```
 
-2. Retrieve All Patients (GET)
+### 3. View All Patients
 
-Endpoint:
+**Method:** GET
 
-http
+```http
 GET /view_all_patients
-
+```
 
 Returns all patient records stored in the JSON database.
 
-3. Retrieve a Specific Patient (GET)
+### 4. View Patient by ID
 
-Endpoint:
+**Method:** GET
 
-http
+```http
+GET /view_patient/{id}
+```
+
+Example:
+
+```http
 GET /view_patient/P001
+```
 
+Returns the complete information of the specified patient.
 
-Returns the complete information of the patient with ID P001.
+If the patient ID does not exist, the API returns an error.
 
-4. Retrieve Specific Patient Details (GET)
+### 5. View Specific Patient Details
 
-Endpoint:
+**Method:** GET
 
-http
+```http
 GET /view_patient_specific_details?id=P001&detail=name
+```
 
+Parameters:
 
-Returns only the requested field of the patient.
+- `id`: Unique patient ID.
+- `detail`: The specific field to retrieve.
 
-Supported fields include:
+Available fields include:
 
-name
-age
-height
-weight
-address
-bmi
-category
-issues
-5. Update Complete Patient Information (PUT)
+- name
+- age
+- height
+- weight
+- address
+- bmi
+- category
+- issues
 
-Endpoint:
+### 6. Add a New Patient
 
-http
-PUT /change_complete_details_of_Patient
+**Method:** POST
 
+```http
+POST /add_patient_info
+```
 
-Request Body:
+Example request body:
 
-Send the complete patient information, including the existing patient ID, to replace the previous record.
-
-6. Update Specific Patient Information (PATCH)
-
-Endpoint:
-
-http
-PUT /change_specific_details_of_Patient/P001
-
-
-Request Body:
-
-json
+```json
 {
-    "age": 26,
-    "weight": 72
+  "id": "P001",
+  "name": "Rahul Sharma",
+  "age": 25,
+  "weight": 70,
+  "height": 175,
+  "issues": [
+    "Headache",
+    "Fever"
+  ],
+  "address": {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "pin": "500045",
+    "country": "India"
+  }
 }
+```
 
+The API validates the incoming data and automatically calculates:
 
-Only the supplied fields are updated. Other existing patient information remains unchanged.
+- BMI
+- Age category
 
-7. Delete a Patient (DELETE)
+The patient ID must be unique.
 
-Endpoint:
+### 7. Update Complete Patient Details
 
-http
+**Method:** PUT
+
+```http
+PUT /change_complete_details_of_Patient
+```
+
+This endpoint replaces the complete details of an existing patient.
+
+Example request body:
+
+```json
+{
+  "id": "P001",
+  "name": "Rahul Sharma",
+  "age": 26,
+  "weight": 72,
+  "height": 175,
+  "issues": [
+    "Fever"
+  ],
+  "address": {
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "pin": "500045",
+    "country": "India"
+  }
+}
+```
+
+The patient ID must already exist.
+
+### 8. Update Specific Patient Details
+
+**Method:** PUT
+
+```http
+PUT /change_specific_details_of_Patient/{patient_id}
+```
+
+This endpoint allows you to update selected fields without replacing the entire patient record.
+
+Example:
+
+```http
+PUT /change_specific_details_of_Patient/P001
+```
+
+Request body:
+
+```json
+{
+  "age": 27,
+  "weight": 75
+}
+```
+
+Only the supplied fields are updated. Other existing fields remain unchanged.
+
+### 9. Delete Patient
+
+**Method:** DELETE
+
+```http
+DELETE /delete/{patient_id}
+```
+
+Example:
+
+```http
 DELETE /delete/P001
+```
 
+Deletes the specified patient record from the JSON database.
 
-Deletes the patient record associated with the provided ID.
+---
 
-🧮 Automatic Calculations
-Body Mass Index (BMI)
+## Automatic Calculations
 
-The application automatically calculates BMI using the following formula:
+### BMI Calculation
 
-text
+The application automatically calculates Body Mass Index (BMI) using:
+
+```text
 BMI = Weight (kg) / Height (m)²
-
+```
 
 For example:
 
-text
+```text
 Weight = 70 kg
 Height = 175 cm
 
 BMI = 70 / (1.75 × 1.75)
+
 BMI = 22.86
+```
 
-Patient Categorization
+### Age Classification
 
-Patients are automatically categorized based on their age:
+The application automatically assigns a category based on patient age.
 
-Age	Category
-Below 10	Child
-10–17	Teen
-18–59	Adult
-60 and above	Old
-✅ Data Validation
+| Age | Category |
+|---|---|
+| Below 10 | Child |
+| 10–17 | Teen |
+| 18–59 | Adult |
+| 60 and above | Old |
 
-Pydantic models are used to validate incoming patient information.
+These calculations are implemented using Pydantic computed fields.
 
-Some validation rules include:
+## Data Storage
 
-Patient ID must be provided.
-Patient name cannot exceed 50 characters.
-Age must be greater than zero.
-Weight must be greater than zero.
-Height must be greater than zero.
-Address information must be provided when creating a patient.
-Country is restricted to India.
+Patient information is stored in:
 
-Invalid input is rejected through FastAPI's validation mechanism.
-
-💾 Database
-
-This project uses a local JSON file instead of a traditional relational database.
-
-Database location:
-
-text
+```text
 data/jsondb.json
+```
 
+The application uses utility functions to:
 
-The application reads and writes patient records using utility functions defined in:
+- Load existing JSON records.
+- Update patient information.
+- Save modified records back to the JSON file.
 
-text
-utils/interact_with_db.py
+The JSON file acts as the application's data store.
 
+## Error Handling and Validation
 
-This approach keeps the project lightweight and easy to understand.
+The application handles several validation and data-related scenarios:
 
-🎯 Learning Objectives
+- Duplicate patient IDs.
+- Invalid patient IDs.
+- Missing patient records.
+- Invalid patient parameters.
+- Invalid patient age, height, and weight.
+- Unsupported countries (currently restricted to India).
 
-This project demonstrates practical implementation of:
+Pydantic validates the incoming request data before processing it.
 
-RESTful API development using FastAPI.
-CRUD operations.
-HTTP methods and API endpoints.
-Pydantic data validation.
-Request body and query parameter handling.
-PUT vs. partial update behavior.
-JSON file handling in Python.
-Automatic field calculations using Pydantic.
-Modular application architecture using FastAPI routers.
-🔮 Future Improvements
-Integrate a database such as PostgreSQL or MongoDB.
-Implement authentication and authorization.
-Add pagination and filtering.
-Improve error handling and response consistency.
-Add automated unit and integration tests.
-Introduce logging and monitoring.
-👨‍💻 Author
+## Future Improvements
 
-Anuj Shandilya
+Potential enhancements for the project include:
 
-GitHub: @anujshandilya
+- Integration with MySQL or PostgreSQL.
+- JWT-based authentication and authorization.
+- Improved logging and exception handling.
+- Pagination and filtering.
+- Search patients by name or other attributes.
+- Docker deployment.
+- Automated unit and integration testing.
 
-📄 License
+## Repository
 
-No license has currently been specified for this repository. Please contact the repository owner regarding permissions for reuse and distribution.
+GitHub: https://github.com/anujshandilya/CRUD_Application
+
+---
+
+**Author:** Anuj Shandilya
+
+**Project:** Patient Management System API
+
+**Framework:** FastAPI
+
+**Language:** Python
